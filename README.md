@@ -287,8 +287,11 @@ graph-neural-networks/
 │   └── training/
 │       ├── __init__.py
 │       ├── trainer.py             # Training loop with early stopping and logging
+│       ├── cli.py                 # Command-line interface for training
 │       ├── sampler.py             # Neighbor sampling and mini-batch construction
 │       └── metrics.py             # Accuracy, F1, AUC, and ranking metrics
+├── notebooks/
+│   └── walkthrough.ipynb          # End-to-end walkthrough notebook
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -300,16 +303,16 @@ graph-neural-networks/
 pip install -r requirements.txt
 
 # Train GCN on Cora citation network (node classification)
-python -m src.training.trainer --model gcn --dataset cora --epochs 200 --lr 0.01
+python -m src.training.cli --model gcn --dataset cora --epochs 200 --lr 0.01
 
 # Train GAT with multi-head attention
-python -m src.training.trainer --model gat --dataset citeseer --heads 8 --epochs 200
+python -m src.training.cli --model gat --dataset citeseer --heads 8 --epochs 200
 
 # Run link prediction with GraphSAGE
-python -m src.training.trainer --model sage --task link_prediction --dataset cora --sample-size 25
+python -m src.training.cli --model sage --task link_prediction --dataset cora --sample-size 25
 
 # Generate and classify synthetic graphs
-python -m src.datasets.synthetic --type sbm --num-graphs 500 --num-nodes 100
+python -m src.datasets.synthetic --type sbm --num-nodes 100 --num-graphs 500
 ```
 
 ## Implementation Details
